@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+pymongo[srv]
+python-dotenv
+requests
+beautifulsoup4
+markdownify
+openai
+tenacity
+pytest

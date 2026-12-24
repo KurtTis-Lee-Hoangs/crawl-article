@@ -1,0 +1,26 @@
+name: Daily Knowledge Sync
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 02:30 UTC = 09:30 Vietnam (UTC+7)
+    - cron: "30 2 * * *"
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t knowledge-pipeline .
+
+      - name: Run sync
+        run: |
+          docker run --rm \
+            -e OPENAI_API_KEY='${{ secrets.OPENAI_API_KEY }}' \
+            -e OPENAI_VECTOR_STORE_ID='${{ secrets.OPENAI_VECTOR_STORE_ID }}' \
+            -e MONGODB_URI='${{ secrets.MONGODB_URI }}' \
+            -e MONGODB_DATABASE='${{ secrets.MONGODB_DATABASE }}' \
+            knowledge-pipeline

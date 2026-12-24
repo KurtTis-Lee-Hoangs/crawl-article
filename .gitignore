@@ -1,0 +1,14 @@
+.venv/
+.env
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.vscode/
+.idea/
+node_modules/
+dist/
+logs/*
+!logs/.gitkeep
+storage/articles/*
+!storage/articles/.gitkeep
