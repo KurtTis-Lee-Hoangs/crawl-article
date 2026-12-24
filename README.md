@@ -28,7 +28,10 @@ docker run --rm --env-file .env knowledge-pipeline
 ```
 
 ## Daily Job
-GitHub Actions workflow: `<URL_TO_ACTIONS>`
+GitHub Actions workflow: https://github.com/KurtTis-Lee-Hoangs/crawl-article/actions/runs/51545328528  
+*(Sign in to GitHub to view live step logs, or see the screenshot below.)*
+
+![Daily Sync Logs](docs/screenshot-daily-sync.png)
 
 ## Sample Answer
 Question: *How do I add a YouTube video?*  
